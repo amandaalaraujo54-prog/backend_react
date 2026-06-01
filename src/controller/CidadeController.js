@@ -25,6 +25,37 @@ class CidadeController {
 
         }
     }
-}
 
+    async update(req, res) {
+        const { id } = req.params;
+
+        try {
+            const [update] = await CidadeModel.update(req.body, { where: { id } });
+
+            if (update) {
+                const updateCity = await CidadeModel
+                    .findByPk(id);
+                return res.status(200).json(updateCity);
+            }
+
+
+        } catch (err) {
+            return res.status(500).json({ erro: 'Erro ao buscar cidade', message: err.message });
+        }
+    }
+
+    async delete(req, res) {
+        const { id } = req.params;
+        try {
+            const deleted = await CidadeModel.destroy({ where: { id } });
+            if (deleted) {
+                return res.status(204).send()
+            }
+
+            return res.status(404).json({ error: 'Cidade não encotrada' })
+        } catch {
+            return res.status(500).json({ error: 'Erro ao excluir cidade', message: err.message })
+        }
+    }
+}
 module.exports = new CidadeController;
